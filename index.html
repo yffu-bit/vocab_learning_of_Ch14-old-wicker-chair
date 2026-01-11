@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文詞語闖關挑戰 - HSK自學</title>
+    <style>
+        /* --- 基本重置與字體設置 --- */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6; /* 清新的淺灰色背景 */
+            color: #333;
+        }
+
+        /* --- 導航欄樣式 --- */
+        .navbar {
+            background-color: #4CAF50; /* 綠色，代表活力與清新 */
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            background-color: #66BB6A; /* 淺一點的綠色 */
+            transform: translateY(-2px);
+        }
+
+        /* --- 容器與區塊樣式 --- */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* 柔和的陰影 */
+            border-left: 5px solid #4CAF50; /* 左側的綠色裝飾線 */
+        }
+
+        h1, h2, h3 {
+            color: #2E7D32; /* 深綠色標題 */
+        }
+        
+        /* --- 故事與詞彙區塊 (Story) --- */
+        #story-text {
+            border: 1px solid #E0E0E0;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #FAFAFA;
+            margin-bottom: 25px;
+        }
+
+        #vocab-list ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        #vocab-list li {
+            background-color: #B2DFDB; /* 淺青色背景 */
+            color: #004D40; /* 深青色文字 */
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- 關卡區塊 (Level) - 使用 details/summary 實現折疊 --- */
+        .level-section {
+            border-left: 5px solid #FFC107; /* 橙色強調線 */
+        }
+        
+        .level-section details {
+            margin-top: 15px;
+            border: 1px solid #FFECB3;
+            border-radius: 8px;
+        }
+
+        .level-section summary {
+            font-size: 1.5em;
+            font-weight: bold;
+            padding: 20px;
+            background-color: #FFF9C4; /* 淺黃色背景 */
+            color: #FFC107;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            list-style: none; /* 移除默認箭頭 */
+            outline: none;
+            transition: background-color 0.3s;
+        }
+
+        .level-section details[open] summary {
+            background-color: #FFE082; /* 展開時顏色變深 */
+            border-bottom: 1px solid #FFC107;
+        }
+
+        .quiz-content {
+            padding: 20px;
+            background-color: #FFFFFF;
+        }
+        
+        /* 練習題樣式（範例） */
+        .quiz-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px dashed #E0E0E0;
+        }
+        .quiz-item label {
+            display: block;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+
+        /* --- 成績與反饋區塊 (Results) --- */
+        #results {
+            text-align: center;
+            border-left: 5px solid #2196F3; /* 藍色強調線 */
+        }
+
+        .button-group button {
+            background-color: #2196F3; /* 藍色按鈕 */
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            margin: 0 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .button-group button:hover {
+            background-color: #42A5F5;
+        }
+
+        #feedback-area {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #B3E5FC;
+            background-color: #E1F5FE;
+            min-height: 50px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <nav>
+            <a href="#story">故事與詞彙</a>
+            <a href="#level1">關卡一</a>
+            <a href="#level2">關卡二</a>
+            <a href="#level3">關卡三</a>
+            <a href="#results">成績反饋</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section id="story">
+            <h2>故事與詞彙：趙先生的一天</h2>
+            <p>通過一個簡短的故事來學習今天的詞彙吧！</p>
+            
+            <div id="story-text">
+                <p>清晨，趙先生**精神煥發**地起床，決定把家裡徹底地**清理**一遍。忙完後，他走進客廳，看著他自己**自作主張**買下的、**美輪美奐**的古董花瓶，臉上露出了**安詳**的笑容。突然，隔壁傳來一聲巨響，趙先生**不知所措**地站了起來，過了一會兒，他**歎息**一聲，決定繼續他**安詳**的生活。</p>
+            </div>
+
+            <div id="vocab-list">
+                <h3>本課詞彙</h3>
+                <ul>
+                    <li>清理 (ching1 leí5) - to clean up / tidy up</li>
+                    <li>歎息 (taan3 sik1) - to sigh</li>
+                    <li>精神煥發 (jīng1 sàn4 wun6 faat3) - full of energy / radiant with vitality</li>
+                    <li>安詳 (ōn1 chèung4) - serene / peaceful</li>
+                    <li>美輪美奐 (méi5 leùn4 méih5 wun6) - magnificent / superb (describing architecture/art)</li>
+                    <li>自作主張 (ji6 jok3 jyú2 jēung1) - to decide things for oneself / act on one's own</li>
+                    <li>不知所措 (bāt1 jī1 só2 chòu3) - to be at a loss / not know what to do</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="level1" class="level-section">
+            <details>
+                <summary>關卡一：詞語探險家（拼音與意思配對）</summary>
+                <div id="quiz-level1" class="quiz-content">
+                    <h3>任務：選擇正確的拼音</h3>
+                    <div class="quiz-item">
+                        <p>1. **歎息** 是什麼意思？</p>
+                        <input type="radio" name="q1" value="A"><label>A. tànxī - to be at a loss</label><br>
+                        <input type="radio" name="q1" value="B"><label>B. tànxī - to sigh (正確答案)</label><br>
+                        <input type="radio" name="q1" value="C"><label>C. tànxī - to clean up</label>
+                    </div>
+                    </div>
+            </details>
+        </section>
+
+        <section id="level2" class="level-section">
+            <details>
+                <summary>關卡二：語境高手（選擇填空）</summary>
+                <div id="quiz-level2" class="quiz-content">
+                    <h3>任務：將最合適的詞語填入空格</h3>
+                    <div class="quiz-item">
+                        <p>他一整夜沒睡，早上看起來一點也不（）。</p>
+                        <input type="radio" name="q2" value="A"><label>A. 清理</label><br>
+                        <input type="radio" name="q2" value="B"><label>B. 安詳</label><br>
+                        <input type="radio" name="q2" value="C"><label>C. 精神煥發 (正確答案)</label>
+                    </div>
+                    </div>
+            </details>
+        </section>
+
+        <section id="level3" class="level-section">
+            <details>
+                <summary>關卡三：句子構造師（用詞語造句）</summary>
+                <div id="quiz-level3" class="quiz-content">
+                    <h3>任務：用指定的詞語完成一個句子</h3>
+                    <div class="quiz-item">
+                        <p>1. 用 **美輪美奐** 描述你最喜歡的建築：</p>
+                        <textarea rows="3" placeholder="請在這裡輸入你的句子..."></textarea>
+                    </div>
+                    </div>
+            </details>
+        </section>
+
+        <section id="results">
+            <h2>成績與反饋</h2>
+            <div class="button-group">
+                <button onclick="alert('提示：在這裡會檢查所有選擇題的答案！');">檢查答案</button>
+                <button onclick="location.reload();">重新開始</button>
+            </div>
+            
+            <div id="feedback-area">
+                <p>您的成績將在這裡顯示。檢查答案後，您會收到詳細的反饋和解釋。</p>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
+
+<h3>故事：小明的老房子</h3>
+<p>週末，小明決定將這座廢棄已久的老房子徹底地<strong>清理</strong>一番。房子裡堆滿了灰塵和雜物，光線透過破舊的窗戶照進來，只見家具都顯得破舊不堪。</p>
+<p>突然，他看到一面古老的牆壁上掛著一幅畫。畫中的景色<strong>美輪美奐</strong>，讓他<strong>不知所措</strong>。這時，他的鄰居張奶奶走過來，見小明<strong>自作主張</strong>地在整理老房子，先是<strong>歎息</strong>了一聲，然後才開始解釋這棟房子的歷史。</p>
+<p>張奶奶說，小明的爺爺當年就是一個充滿活力的人，每天都<strong>精神煥發</strong>。即使面對生活的挑戰，他總能保持一種<strong>安詳</strong>的態度。聽完故事，小明感覺自己對老房子有了新的認識。</p>
+
+<h3>本課詞彙與解釋 (含粵語拼音)</h3>
+<ul>
+    <li><strong>清理</strong> (ching1 leí5)：to clean up / tidy up</li>
+    <li><strong>歎息</strong> (taan3 sik1)：to sigh (表示憂傷、失望或感慨)</li>
+    <li><strong>精神煥發</strong> (jīng1 sàn4 wun6 faat3)：full of energy / radiant with vitality (形容精神飽滿)</li>
+    <li><strong>安詳</strong> (ōn1 chèung4)：serene / peaceful (形容態度或神情平靜、安穩)</li>
+    <li><strong>美輪美奐</strong> (méi5 leùn4 méih5 wun6)：magnificent / superb (形容建築或藝術品裝飾華麗，美好無比)</li>
+    <li><strong>自作主張</strong> (ji6 jok3 jyú2 jēung1)：to decide things for oneself / act on one's own (自己拿主意，不和別人商量)</li>
+    <li><strong>不知所措</strong> (bāt1 jī1 só2 chòu3)：to be at a loss / not know what to do (形容不知道該怎麼辦才好)</li>
+</ul>
+
+<div class="quiz-section">
+    <h3>第一部分：詞語與意思配對</h3>
+    <p>請將左側的中文詞語與右側正確的英文意思連起來。</p>
+
+    <div class="matching-question quiz-item">
+        <div style="margin-bottom: 10px;">
+            <strong>1. 清理</strong>
+            <select id="match-q1" name="match-q1" style="margin-left: 15px; padding: 5px;">
+                <option value="">-- 選擇意思 --</option>
+                <option value="A">to be at a loss / not know what to do</option>
+                <option value="B">to clean up / tidy up</option>
+                <option value="C">serene / peaceful</option>
+                <option value="D">full of energy / radiant with vitality</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <strong>2. 歎息</strong>
+            <select id="match-q2" name="match-q2" style="margin-left: 15px; padding: 5px;">
+                <option value="">-- 選擇意思 --</option>
+                <option value="A">to sigh</option>
+                <option value="B">magnificent / superb</option>
+                <option value="C">to decide things for oneself</option>
+                <option value="D">to clean up / tidy up</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <strong>3. 不知所措</strong>
+            <select id="match-q3" name="match-q3" style="margin-left: 15px; padding: 5px;">
+                <option value="">-- 選擇意思 --</option>
+                <option value="A">serene / peaceful</option>
+                <option value="B">to sigh</option>
+                <option value="C">to be at a loss / not know what to do</option>
+                <option value="D">magnificent / superb</option>
+            </select>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <strong>4. 精神煥發</strong>
+            <select id="match-q4" name="match-q4" style="margin-left: 15px; padding: 5px;">
+                <option value="">-- 選擇意思 --</option>
+                <option value="A">to clean up / tidy up</option>
+                <option value="B">full of energy / radiant with vitality</option>
+                <option value="C">to decide things for oneself</option>
+                <option value="D">serene / peaceful</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<hr style="margin: 30px 0;">
+
+<div class="quiz-section">
+    <h3>第二部分：故事情境填空</h3>
+    <p>請從下拉選單中選擇最適合的詞語，填入下面的句子中。</p>
+
+    <div class="fill-in-the-blanks quiz-item">
+        <p>1. 看到這座宮殿的設計，所有遊客都驚歎不已，它真是
+            <select id="fill-q5" name="fill-q5" style="padding: 5px;">
+                <option value="">-- 選擇詞語 --</option>
+                <option value="A">自作主張</option>
+                <option value="B">美輪美奐</option>
+                <option value="C">清理</option>
+            </select>
+            啊！</p>
+        
+        <p>2. 他發現自己忘帶鑰匙，站在門口，一時
+            <select id="fill-q6" name="fill-q6" style="padding: 5px;">
+                <option value="">-- 選擇詞語 --</option>
+                <option value="A">安詳</option>
+                <option value="B">精神煥發</option>
+                <option value="C">不知所措</option>
+            </select>
+            ，不知道該怎麼辦。</p>
+            
+        <p>3. 爺爺坐在公園的長椅上，曬著太陽，神情非常
+            <select id="fill-q7" name="fill-q7" style="padding: 5px;">
+                <option value="">-- 選擇詞語 --</option>
+                <option value="A">安詳</option>
+                <option value="B">歎息</option>
+                <option value="C">清理</option>
+            </select>
+            ，與世無爭。</p>
+
+        <p>4. 這麼大的投資項目，你怎麼可以
+            <select id="fill-q8" name="fill-q8" style="padding: 5px;">
+                <option value="">-- 選擇詞語 --</option>
+                <option value="A">不知所措</option>
+                <option value="B">自作主張</option>
+                <option value="C">美輪美奐</option>
+            </select>
+            ，不跟團隊商量呢？</p>
+    </div>
+</div>
+
+<div class="quiz-section">
+    <h3>第一部分：最佳詞語選擇（單選題）</h3>
+    <p>請根據句子語境，選擇最適合的詞語。</p>
+
+    <div class="quiz-item">
+        <p>1. 故宮博物院的建築群設計精巧，雕飾繁複，令人驚嘆於它的（）。</p>
+        <input type="radio" id="q2-1a" name="q2-1" value="A">
+        <label for="q2-1a">A. 自作主張</label><br>
+        <input type="radio" id="q2-1b" name="q2-1" value="B">
+        <label for="q2-1b">B. 美輪美奐</label><br>
+        <input type="radio" id="q2-1c" name="q2-1" value="C">
+        <label for="q2-1c">C. 精神煥發</label><br>
+        <input type="radio" id="q2-1d" name="q2-1" value="D">
+        <label for="q2-1d">D. 不知所措</label>
+    </div>
+
+    <div class="quiz-item">
+        <p>2. 颱風過後，市政府派出了大量人手，加緊對主要街道進行（）工作。</p>
+        <input type="radio" id="q2-2a" name="q2-2" value="A">
+        <label for="q2-2a">A. 安詳</label><br>
+        <input type="radio" id="q2-2b" name="q2-2" value="B">
+        <label for="q2-2b">B. 歎息</label><br>
+        <input type="radio" id="q2-2c" name="q2-2" value="C">
+        <label for="q2-2c">C. 清理</label><br>
+        <input type="radio" id="q2-2d" name="q2-2" value="D">
+        <label for="q2-2d">D. 自作主張</label>
+    </div>
+    
+    <div class="quiz-item">
+        <p>3. 儘管周圍環境嘈雜，那位禪師仍舊閉目養神，神態十分（）。</p>
+        <input type="radio" id="q2-3a" name="q2-3" value="A">
+        <label for="q2-3a">A. 安詳</label><br>
+        <input type="radio" id="q2-3b" name="q2-3" value="B">
+        <label for="q2-3b">B. 歎息</label><br>
+        <input type="radio" id="q2-3c" name="q2-3" value="C">
+        <label for="q2-3c">C. 不知所措</label><br>
+        <input type="radio" id="q2-3d" name="q2-3" value="D">
+        <label for="q2-3d">D. 美輪美奐</label>
+    </div>
+</div>
+
+<hr style="margin: 30px 0;">
+
+<div class="quiz-section">
+    <h3>第二部分：語法與用法判斷（判斷題）</h3>
+    <p>判斷下列句子中詞語的使用是否恰當。若認為不恰當，請嘗試在下方寫出你認為正確的詞語。</p>
+
+    <div class="quiz-item">
+        <p>4. 句子：他連續工作了三天三夜，看起來還是一樣**精神煥發**。</p>
+        <p style="font-style: italic; color: #555;">（提示：「精神煥發」形容精力充沛）</p>
+        
+        <input type="radio" id="q2-4-true" name="q2-4" value="True">
+        <label for="q2-4-true">正確</label>
+        <input type="radio" id="q2-4-false" name="q2-4" value="False" style="margin-left: 20px;">
+        <label for="q2-4-false">錯誤</label>
+        
+        <p style="margin-top: 10px;">如果你認為錯誤，請改正：</p>
+        <input type="text" id="q2-4-correction" name="q2-4-correction" placeholder="輸入正確的詞語（例如：疲憊不堪）" style="width: 80%; padding: 8px;">
+    </div>
+
+    <div class="quiz-item">
+        <p>5. 句子：這件事情關係重大，你不應該**自作主張**，需要跟大家商量。</p>
+        <p style="font-style: italic; color: #555;">（提示：「自作主張」指自己拿主意）</p>
+        
+        <input type="radio" id="q2-5-true" name="q2-5" value="True">
+        <label for="q2-5-true">正確</label>
+        <input type="radio" id="q2-5-false" name="q2-5" value="False" style="margin-left: 20px;">
+        <label for="q2-5-false">錯誤</label>
+        
+        <p style="margin-top: 10px;">如果你認為錯誤，請改正：</p>
+        <input type="text" id="q2-5-correction" name="q2-5-correction" placeholder="輸入正確的詞語" style="width: 80%; padding: 8px;">
+    </div>
+</div>
+
+<div class="quiz-section">
+    <h3>寫作任務：創造你的中文故事</h3>
+    <p>恭喜你來到最後一關！現在，請你發揮創意，以「一個難忘的週末」為主題，寫一個短篇故事。你的故事必須自然、準確地使用以下至少五個詞語。</p>
+    
+    <div class="writing-task quiz-item">
+        <h4>你的故事標題：</h4>
+        <input type="text" id="story-title" name="story-title" placeholder="在這裡輸入你的故事標題" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+        
+        <h4>故事內容：</h4>
+        <textarea id="story-content" name="story-content" rows="15" placeholder="請在這裡開始寫你的故事... 記得檢查你的詞語使用是否流暢自然！" style="width: 100%; padding: 15px; border: 2px solid #4CAF50; border-radius: 8px; resize: vertical; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);"></textarea>
+    </div>
+
+    <div style="margin-top: 20px; padding: 15px; border: 1px solid #FFC107; background-color: #FFFDE7; border-radius: 5px;">
+        <p style="font-weight: bold; color: #E65100;">🌟 請務必使用以下至少 5 個詞語：</p>
+        <ul style="list-style: disc; margin-left: 20px; padding-left: 0; display: flex; flex-wrap: wrap; gap: 15px;">
+            <li style="font-weight: bold;">清理</li>
+            <li style="font-weight: bold;">歎息</li>
+            <li style="font-weight: bold;">精神煥發</li>
+            <li style="font-weight: bold;">安詳</li>
+            <li style="font-weight: bold;">美輪美奐</li>
+            <li style="font-weight: bold;">自作主張</li>
+            <li style="font
+
+<script>
+    // --- 1. 定義正確答案鍵 ---
+    const CORRECT_ANSWERS = {
+        // 關卡一：詞語與意思配對 (正確選項值: B, A, C, B)
+        'match-q1': 'B', // 清理 -> to clean up / tidy up
+        'match-q2': 'A', // 歎息 -> to sigh
+        'match-q3': 'C', // 不知所措 -> to be at a loss
+        'match-q4': 'B', // 精神煥發 -> full of energy
+
+        // 關卡一：故事情境填空 (正確選項值: B, C, A, B)
+        'fill-q5': 'B', // 美輪美奐
+        'fill-q6': 'C', // 不知所措
+        'fill-q7': 'A', // 安詳
+        'fill-q8': 'B', // 自作主張
+
+        // 關卡二：單項選擇題 (正確選項值: B, C, A)
+        'q2-1': 'B', // 美輪美奐
+        'q2-2': 'C', // 清理
+        'q2-3': 'A', // 安詳
+
+        // 關卡二：判斷題 (正確選項值: False, True)
+        'q2-4': 'False', // 錯誤（連續工作三天不可能精神煥發）
+        'q2-5': 'True'   // 正確
+    };
+
+    // --- 2. 獲取 DOM 元素 ---
+    const checkButton = document.querySelector('.button-group button:first-child');
+    const restartButton = document.querySelector('#results button:last-child');
+    const feedbackArea = document.getElementById('feedback-area');
+    const quizSections = document.querySelectorAll('.quiz-section');
+    const allForms = document.querySelectorAll('form, .container'); // 用於重置所有輸入
+
+    // --- 3. 檢查答案功能 ---
+    function checkAnswers() {
+        let totalQuestions = Object.keys(CORRECT_ANSWERS).length;
+        let correctCount = 0;
+
+        // 清除所有舊的 ✅/❌ 標記
+        document.querySelectorAll('.feedback-icon').forEach(icon => icon.remove());
+
+        // 遍歷所有答案鍵中的題目
+        for (const [name, correctAnswer] of Object.entries(CORRECT_ANSWERS)) {
+            // 找到該題目在表單中的所有輸入元素
+            const inputs = document.querySelectorAll(`[name="${name}"]`);
+            let isCorrect = false;
+            let currentInput;
+
+            if (inputs.length > 0) {
+                // 處理單選題 (Radio) 或下拉選單 (Select)
+                currentInput = Array.from(inputs).find(input => input.checked || input.tagName === 'SELECT');
+
+                if (currentInput && currentInput.tagName === 'SELECT') {
+                    // 下拉選單
+                    isCorrect = currentInput.value === correctAnswer;
+                } else if (currentInput) {
+                    // 單選題
+                    isCorrect = currentInput.value === correctAnswer;
+                }
+
+                // 找到題目容器（quiz-item 或父級 div）來插入反饋圖標
+                let
